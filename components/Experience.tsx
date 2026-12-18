@@ -19,9 +19,10 @@ export default function Experience() {
                 <div className="flex flex-col items-center">
                   <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-border bg-surface shadow-sm">
                     {exp.logo ? (
+                      // Decorativo: o nome da empresa já aparece no texto ao lado.
                       <Image
                         src={asset(exp.logo)}
-                        alt={`${exp.company} logo`}
+                        alt=""
                         width={28}
                         height={28}
                         className="h-7 w-7 rounded-full object-cover"
@@ -40,10 +41,14 @@ export default function Experience() {
                   <h3 className="font-display text-xl font-semibold text-text">
                     {exp.role}
                   </h3>
-                  <p className="mb-2 font-mono text-sm text-muted">
+                  <p className="mb-3 font-mono text-sm text-muted">
                     {exp.period} · {exp.company}
                   </p>
-                  <p className="text-subtext">{exp.description}</p>
+                  <ul className="list-disc space-y-2 pl-5 text-subtext marker:text-accent">
+                    {exp.highlights.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
                 </div>
               </div>
             );

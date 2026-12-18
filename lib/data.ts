@@ -3,26 +3,11 @@
  * Edite aqui (texto, links, projetos, experiências) sem mexer nos componentes.
  */
 
-import type { IconType } from "react-icons";
-import {
-  SiNestjs,
-  SiNextdotjs,
-  SiPrisma,
-  SiDotnet,
-  SiVuedotjs,
-  SiPostgresql,
-  SiDocker,
-  SiRabbitmq,
-  SiGit,
-  SiTypescript,
-  SiNodedotjs,
-} from "react-icons/si";
-
 export const site = {
   name: "Lucca Giovane Gomes",
   shortName: "Lucca Gomes",
   initials: "LG",
-  role: "Full-Stack Developer",
+  role: "Full-Stack Developer & Tech Lead",
   location: "Londrina, Brazil",
   email: "contato.luccagomes@gmail.com",
   githubUrl: "https://github.com/LuccaGiovane",
@@ -47,45 +32,49 @@ export const nav = [
   { label: "Contact", href: "#contact" },
 ] as const;
 
-export type Skill = {
-  name: string;
-  icon: IconType; // componente de ícone (react-icons)
-  // Cor de marca aplicada ao ícone no hover. Logos monocromáticos (Next.js,
-  // Prisma) usam var(--text) para se adaptarem ao tema claro/escuro.
-  color: string;
-};
-
+// Tecnologias agrupadas por área. Só texto, sem ícones nem indicadores de
+// nível: a lista é longa e nem toda tecnologia tem marca (C#, CI/CD...), então
+// ícones em parte dos itens deixariam a seção inconsistente.
 export type SkillGroup = {
   label: string;
-  items: Skill[];
+  items: string[];
 };
 
 export const stack: SkillGroup[] = [
   {
     label: "Frontend",
     items: [
-      { name: "Next.js", icon: SiNextdotjs, color: "var(--text)" },
-      { name: "Vue.js", icon: SiVuedotjs, color: "#42b883" },
-      { name: "TypeScript", icon: SiTypescript, color: "#3178C6" },
+      "TypeScript",
+      "JavaScript",
+      "Next.js",
+      "React",
+      "Vue.js",
+      "Knockout.js",
     ],
   },
   {
     label: "Backend",
     items: [
-      { name: "NestJS", icon: SiNestjs, color: "#E0234E" },
-      { name: "Node.js", icon: SiNodedotjs, color: "#5FA04E" },
-      { name: ".NET", icon: SiDotnet, color: "#512BD4" },
-      { name: "Prisma", icon: SiPrisma, color: "var(--text)" },
+      "Node.js",
+      "NestJS",
+      "C#",
+      ".NET",
+      ".NET Framework",
+      "Java",
+      "Spring",
     ],
   },
   {
-    label: "Infra & Tools",
-    items: [
-      { name: "PostgreSQL", icon: SiPostgresql, color: "#4169E1" },
-      { name: "RabbitMQ", icon: SiRabbitmq, color: "#FF6600" },
-      { name: "Docker", icon: SiDocker, color: "#2496ED" },
-      { name: "Git", icon: SiGit, color: "#F05032" },
-    ],
+    label: "Database & ORM",
+    items: ["PostgreSQL", "MySQL", "Prisma"],
+  },
+  {
+    label: "Infrastructure & Tools",
+    items: ["Docker", "RabbitMQ", "Git", "GitHub", "CI/CD"],
+  },
+  {
+    label: "AI-Assisted Development",
+    items: ["Claude", "AI-assisted coding and development workflows"],
   },
 ];
 
@@ -93,35 +82,41 @@ export type Experience = {
   role: string;
   company: string;
   period: string;
-  description: string;
+  highlights: string[]; // responsabilidades, um item por linha da lista
   logo?: string; // imagem em /public; ausente => ícone genérico
 };
 
 export const experiences: Experience[] = [
   {
-    role: "Full-Stack Developer",
+    role: "Full-Stack Developer & Tech Lead",
     company: "TARS, Londrina",
-    period: "May 2025 - Present",
-    description:
-      "I started as a Junior Full-Stack Developer, building and maintaining the company's products and internal systems. In early 2026 I was promoted to mid-level (Pleno), as the stack began moving to a Node ecosystem, with Next.js on the frontend, NestJS on the backend and Prisma as the ORM, alongside the existing Vue.js and C#/.NET codebase.",
+    period: "May 2025 – Present",
+    highlights: [
+      "Leading the rebuild of the company's internal platform using TypeScript, NestJS, Next.js and Prisma.",
+      "Developing new features, process automations and integrations with external APIs.",
+      "Configuring CI/CD pipelines to automate build and deployment workflows.",
+      "Providing technical guidance to developers, helping troubleshoot problems and supporting technical and product decisions.",
+      "Performing code reviews for Echofy, a product connecting clients with service operations.",
+    ],
     logo: "/images/TARS_logo.jpg",
   },
   {
-    role: "Freelancer Backend Developer",
-    company: "Londrina, Brazil",
-    period: "August 2023 - May 2025",
-    description:
-      "Developed robust backends, user-friendly interfaces, and real-time visualizations for various clients using Python, Django, Java, and Spring Boot. Managed projects from requirements gathering to deployment, ensuring client satisfaction.",
-  },
-  {
-    role: "Intern Backend Developer",
+    role: "Backend Developer Intern",
     company: "CSG International, Londrina",
-    period: "February 2022 - August 2023",
-    description:
-      "Supported backend development with a focus on automated testing and technical problem-solving. Gained experience in collaborative development environments and learned industry best practices.",
+    period: "February 2022 – August 2023",
+    highlights: [
+      "Supported the development and implementation of the company's backend, with a focus on testing.",
+      "Collaborated with the development team to identify and resolve technical issues and improve the usability of its projects.",
+    ],
     logo: "/images/CSG_Logo.png",
   },
 ];
+
+// Ponto de arquitetura/decisão técnica exibido na grade abaixo do projeto.
+export type ProjectHighlight = {
+  title: string;
+  description: string;
+};
 
 export type Project = {
   title: string;
@@ -131,27 +126,62 @@ export type Project = {
   href: string; // demo do app do usuário (/login)
   adminHref?: string; // demo do painel da empresa (/admin)
   tags: string[];
+  highlights?: ProjectHighlight[]; // opcional: "Architecture & technical decisions"
   demo?: { email: string; password: string }; // credenciais de demonstração
 };
 
 // Enquanto a lista estiver vazia, a seção Work exibe um empty state.
+// Os destaques do TaskFlow descrevem só o que está implementado no repositório.
 export const projects: Project[] = [
   {
     title: "TaskFlow",
     description:
-      "A collaborative, multi-tenant task manager for companies. Each company gets its own private space to manage its people, departments and roles, then plans work on a drag-and-drop Kanban board and keeps it moving with comments, file attachments, real-time notifications and progress metrics. It's really two products in one: an admin panel for whoever runs the company, and a focused day-to-day app for the team, with backlog, board, list and completed views for every project. Built as a NestJS + Next.js monorepo and developed spec-first, with every feature backed by automated tests.",
+      "A multi-tenant task manager that gives each company an isolated workspace to organize its teams' work. It ships as two apps: an admin panel, where the company manages its people and departments, and a day-to-day app, where teams plan tasks on a drag-and-drop Kanban board with comments, attachments, live notifications and progress metrics. Built as a Turborepo monorepo, spec-first, with automated tests on both the API and the web app.",
     image: "/images/work/task/demo-TASK-img.png",
     video: "/images/work/task/demo-TASK.mp4",
     href: "https://demo-task-flow.vercel.app/login",
     adminHref: "https://demo-task-flow.vercel.app/admin",
     tags: [
+      "TypeScript",
       "Next.js",
       "React",
       "NestJS",
-      "PostgreSQL",
       "Prisma",
+      "PostgreSQL",
       "RabbitMQ",
       "Turborepo",
+    ],
+    highlights: [
+      {
+        title: "Multi-tenant isolation",
+        description:
+          "Each company is its own tenant, with its data scoped by company. Users and company admins authenticate through separate JWT strategies that reject each other's tokens.",
+      },
+      {
+        title: "Real-time updates",
+        description:
+          "The Kanban board and notification bells update live over Server-Sent Events, streamed by NestJS and proxied by Next.js route handlers, so changes made by automations show up without a refresh.",
+      },
+      {
+        title: "Messaging with RabbitMQ",
+        description:
+          "Emails, notifications and automation runs are processed asynchronously. Failed notifications and runs are retried after a delay via dead-lettering, with an attempt cap so a poison message can't stall the queue.",
+      },
+      {
+        title: "Automation engine",
+        description:
+          "Rules bound to board columns react when a task enters, leaves or stays too long in a column, then move it, complete it or email its assignee. The board publishes domain events and doesn't depend on the engine.",
+      },
+      {
+        title: "Modular NestJS backend",
+        description:
+          "Domain modules built on a shared layer of guards, interceptors and decorators, with Prisma on PostgreSQL, scheduled jobs and a versioned REST API documented with Swagger.",
+      },
+      {
+        title: "Next.js BFF",
+        description:
+          "Sessions live in httpOnly cookies: Server Components fetch data on the server, and route handlers act as a BFF that proxies mutations and event streams to the API. The team app and the admin panel are separate realms, each with its own login.",
+      },
     ],
     demo: { email: "guest@taskflow.com.br", password: "guest" },
   },

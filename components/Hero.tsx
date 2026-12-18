@@ -21,14 +21,16 @@ export default function Hero() {
           <h1 className="mb-4 font-display text-4xl font-bold tracking-tight text-text md:text-6xl">
             {site.name}.
           </h1>
-          <h2 className="mb-6 font-display text-2xl font-semibold text-subtext md:text-4xl">
+          {/* Tagline é subtítulo, não abre seção: <p>, não heading. */}
+          <p className="mb-6 font-display text-2xl font-semibold text-subtext md:text-4xl">
             I build full-stack web apps, from database to deploy.
-          </h2>
+          </p>
           <p className="mb-8 max-w-lg text-subtext">
-            I&apos;m a Full-Stack Developer at TARS, based in {site.location}. I
-            work across the Node ecosystem (Next.js, NestJS and Prisma), and
-            I&apos;m digging deeper into the infrastructure that ships it all:
-            Docker, Cloudflare and the cloud.
+            I&apos;m a <strong className="font-medium text-text">{site.role}</strong>{" "}
+            at TARS, based in {site.location}. I&apos;m leading the rebuild of
+            the company&apos;s internal platform, building API integrations,
+            process automations and CI/CD pipelines, and supporting other
+            developers as a technical reference.
           </p>
           <div className="flex flex-wrap items-center gap-4">
             <a
