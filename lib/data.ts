@@ -3,21 +3,6 @@
  * Edite aqui (texto, links, projetos, experiências) sem mexer nos componentes.
  */
 
-import type { IconType } from "react-icons";
-import {
-  SiNestjs,
-  SiNextdotjs,
-  SiPrisma,
-  SiDotnet,
-  SiVuedotjs,
-  SiPostgresql,
-  SiDocker,
-  SiRabbitmq,
-  SiGit,
-  SiTypescript,
-  SiNodedotjs,
-} from "react-icons/si";
-
 export const site = {
   name: "Lucca Giovane Gomes",
   shortName: "Lucca Gomes",
@@ -47,45 +32,49 @@ export const nav = [
   { label: "Contact", href: "#contact" },
 ] as const;
 
-export type Skill = {
-  name: string;
-  icon: IconType; // componente de ícone (react-icons)
-  // Cor de marca aplicada ao ícone no hover. Logos monocromáticos (Next.js,
-  // Prisma) usam var(--text) para se adaptarem ao tema claro/escuro.
-  color: string;
-};
-
+// Tecnologias agrupadas por área. Só texto, sem ícones nem indicadores de
+// nível: a lista é longa e nem toda tecnologia tem marca (C#, CI/CD...), então
+// ícones em parte dos itens deixariam a seção inconsistente.
 export type SkillGroup = {
   label: string;
-  items: Skill[];
+  items: string[];
 };
 
 export const stack: SkillGroup[] = [
   {
     label: "Frontend",
     items: [
-      { name: "Next.js", icon: SiNextdotjs, color: "var(--text)" },
-      { name: "Vue.js", icon: SiVuedotjs, color: "#42b883" },
-      { name: "TypeScript", icon: SiTypescript, color: "#3178C6" },
+      "TypeScript",
+      "JavaScript",
+      "Next.js",
+      "React",
+      "Vue.js",
+      "Knockout.js",
     ],
   },
   {
     label: "Backend",
     items: [
-      { name: "NestJS", icon: SiNestjs, color: "#E0234E" },
-      { name: "Node.js", icon: SiNodedotjs, color: "#5FA04E" },
-      { name: ".NET", icon: SiDotnet, color: "#512BD4" },
-      { name: "Prisma", icon: SiPrisma, color: "var(--text)" },
+      "Node.js",
+      "NestJS",
+      "C#",
+      ".NET",
+      ".NET Framework",
+      "Java",
+      "Spring",
     ],
   },
   {
-    label: "Infra & Tools",
-    items: [
-      { name: "PostgreSQL", icon: SiPostgresql, color: "#4169E1" },
-      { name: "RabbitMQ", icon: SiRabbitmq, color: "#FF6600" },
-      { name: "Docker", icon: SiDocker, color: "#2496ED" },
-      { name: "Git", icon: SiGit, color: "#F05032" },
-    ],
+    label: "Database & ORM",
+    items: ["PostgreSQL", "MySQL", "Prisma"],
+  },
+  {
+    label: "Infrastructure & Tools",
+    items: ["Docker", "RabbitMQ", "Git", "GitHub", "CI/CD"],
+  },
+  {
+    label: "AI-Assisted Development",
+    items: ["Claude", "AI-assisted coding and development workflows"],
   },
 ];
 
