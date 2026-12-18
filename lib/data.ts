@@ -82,32 +82,32 @@ export type Experience = {
   role: string;
   company: string;
   period: string;
-  description: string;
+  highlights: string[]; // responsabilidades, um item por linha da lista
   logo?: string; // imagem em /public; ausente => ícone genérico
 };
 
 export const experiences: Experience[] = [
   {
-    role: "Full-Stack Developer",
+    role: "Full-Stack Developer & Tech Lead",
     company: "TARS, Londrina",
-    period: "May 2025 - Present",
-    description:
-      "I started as a Junior Full-Stack Developer, building and maintaining the company's products and internal systems. In early 2026 I was promoted to mid-level (Pleno), as the stack began moving to a Node ecosystem, with Next.js on the frontend, NestJS on the backend and Prisma as the ORM, alongside the existing Vue.js and C#/.NET codebase.",
+    period: "May 2025 – Present",
+    highlights: [
+      "Leading the rebuild of the company's internal platform using TypeScript, NestJS, Next.js and Prisma.",
+      "Developing new features, process automations and integrations with external APIs.",
+      "Configuring CI/CD pipelines to automate build and deployment workflows.",
+      "Providing technical guidance to developers, helping troubleshoot problems and supporting technical and product decisions.",
+      "Performing code reviews for Echofy, a product connecting clients with service operations.",
+    ],
     logo: "/images/TARS_logo.jpg",
   },
   {
-    role: "Freelancer Backend Developer",
-    company: "Londrina, Brazil",
-    period: "August 2023 - May 2025",
-    description:
-      "Developed robust backends, user-friendly interfaces, and real-time visualizations for various clients using Python, Django, Java, and Spring Boot. Managed projects from requirements gathering to deployment, ensuring client satisfaction.",
-  },
-  {
-    role: "Intern Backend Developer",
+    role: "Backend Developer Intern",
     company: "CSG International, Londrina",
-    period: "February 2022 - August 2023",
-    description:
-      "Supported backend development with a focus on automated testing and technical problem-solving. Gained experience in collaborative development environments and learned industry best practices.",
+    period: "February 2022 – August 2023",
+    highlights: [
+      "Supported the development and implementation of the company's backend, with a focus on testing.",
+      "Collaborated with the development team to identify and resolve technical issues and improve the usability of its projects.",
+    ],
     logo: "/images/CSG_Logo.png",
   },
 ];
