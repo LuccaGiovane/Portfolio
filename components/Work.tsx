@@ -3,6 +3,7 @@ import { projects, site } from "@/lib/data";
 import { asset } from "@/lib/asset";
 import SectionHeading from "./SectionHeading";
 import DemoCredentials from "./DemoCredentials";
+import ProjectVideo from "./ProjectVideo";
 
 export default function Work() {
   return (
@@ -45,18 +46,11 @@ export default function Work() {
                       }`}
                     >
                       {project.video ? (
-                        <video
-                          className="h-full w-full object-cover"
+                        <ProjectVideo
+                          src={asset(project.video)}
                           poster={asset(project.image)}
-                          autoPlay
-                          muted
-                          loop
-                          playsInline
-                          preload="metadata"
-                          aria-label={`${project.title} demo`}
-                        >
-                          <source src={asset(project.video)} type="video/mp4" />
-                        </video>
+                          label={`${project.title} demo`}
+                        />
                       ) : (
                         <Image
                           src={asset(project.image)}
