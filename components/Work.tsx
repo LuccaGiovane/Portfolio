@@ -34,89 +34,114 @@ export default function Work() {
             {projects.map((project, index) => {
               const mediaFirst = index % 2 === 0;
               return (
-                <article
-                  key={project.title}
-                  className="group grid items-center gap-8 md:grid-cols-2 md:gap-12"
-                >
-                  {/* Mídia (vídeo com poster, ou imagem) */}
-                  <div
-                    className={`relative aspect-video w-full overflow-hidden rounded-lg border border-border bg-surface shadow-sm transition duration-300 group-hover:border-accent ${
-                      mediaFirst ? "md:order-1" : "md:order-2"
-                    }`}
-                  >
-                    {project.video ? (
-                      <video
-                        className="h-full w-full object-cover"
-                        poster={asset(project.image)}
-                        autoPlay
-                        muted
-                        loop
-                        playsInline
-                        preload="metadata"
-                        aria-label={`${project.title} demo`}
-                      >
-                        <source src={asset(project.video)} type="video/mp4" />
-                      </video>
-                    ) : (
-                      <Image
-                        src={asset(project.image)}
-                        alt={project.title}
-                        fill
-                        className="object-cover"
-                        sizes="(max-width: 768px) 100vw, 50vw"
-                      />
-                    )}
-                  </div>
-
-                  {/* Texto */}
-                  <div
-                    className={mediaFirst ? "md:order-2" : "md:order-1"}
-                  >
-                    <h3 className="font-display text-2xl font-semibold text-text md:text-3xl">
-                      {project.title}
-                    </h3>
-                    <p className="mt-4 leading-relaxed text-subtext">
-                      {project.description}
-                    </p>
-                    <div className="mt-6 flex flex-wrap gap-2">
-                      {project.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-full bg-accent/10 px-3 py-1 font-mono text-xs font-medium text-accent"
+                <article key={project.title}>
+                  {/* `group` só na linha mídia/texto: passar o mouse nos
+                      destaques abaixo não acende a borda da mídia. */}
+                  <div className="group grid items-center gap-8 md:grid-cols-2 md:gap-12">
+                    {/* Mídia (vídeo com poster, ou imagem) */}
+                    <div
+                      className={`relative aspect-video w-full overflow-hidden rounded-lg border border-border bg-surface shadow-sm transition duration-300 group-hover:border-accent ${
+                        mediaFirst ? "md:order-1" : "md:order-2"
+                      }`}
+                    >
+                      {project.video ? (
+                        <video
+                          className="h-full w-full object-cover"
+                          poster={asset(project.image)}
+                          autoPlay
+                          muted
+                          loop
+                          playsInline
+                          preload="metadata"
+                          aria-label={`${project.title} demo`}
                         >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                    {project.demo && (
-                      <DemoCredentials
-                        email={project.demo.email}
-                        password={project.demo.password}
-                      />
-                    )}
-                    <div className="mt-8 flex flex-wrap gap-3">
-                      <a
-                        href={project.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-md bg-accent px-6 py-3 text-sm font-medium text-on-accent transition duration-300 hover:opacity-90"
-                      >
-                        User app
-                        <span aria-hidden="true">↗</span>
-                      </a>
-                      {project.adminHref && (
-                        <a
-                          href={project.adminHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 rounded-md border border-accent px-6 py-3 text-sm font-medium text-accent transition duration-300 hover:bg-accent hover:text-on-accent"
-                        >
-                          Company panel
-                          <span aria-hidden="true">↗</span>
-                        </a>
+                          <source src={asset(project.video)} type="video/mp4" />
+                        </video>
+                      ) : (
+                        <Image
+                          src={asset(project.image)}
+                          alt={project.title}
+                          fill
+                          className="object-cover"
+                          sizes="(max-width: 768px) 100vw, 50vw"
+                        />
                       )}
                     </div>
+
+                    {/* Texto */}
+                    <div
+                      className={mediaFirst ? "md:order-2" : "md:order-1"}
+                    >
+                      <h3 className="font-display text-2xl font-semibold text-text md:text-3xl">
+                        {project.title}
+                      </h3>
+                      <p className="mt-4 leading-relaxed text-subtext">
+                        {project.description}
+                      </p>
+                      <ul className="mt-6 flex flex-wrap gap-2">
+                        {project.tags.map((tag) => (
+                          <li
+                            key={tag}
+                            className="rounded-full bg-accent/10 px-3 py-1 font-mono text-xs font-medium text-accent"
+                          >
+                            {tag}
+                          </li>
+                        ))}
+                      </ul>
+                      {project.demo && (
+                        <DemoCredentials
+                          email={project.demo.email}
+                          password={project.demo.password}
+                        />
+                      )}
+                      <div className="mt-8 flex flex-wrap gap-3">
+                        <a
+                          href={project.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 rounded-md bg-accent px-6 py-3 text-sm font-medium text-on-accent transition duration-300 hover:bg-accent-hover"
+                        >
+                          User app
+                          <span aria-hidden="true">↗</span>
+                        </a>
+                        {project.adminHref && (
+                          <a
+                            href={project.adminHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 rounded-md border border-accent px-6 py-3 text-sm font-medium text-accent transition duration-300 hover:bg-accent hover:text-on-accent"
+                          >
+                            Company panel
+                            <span aria-hidden="true">↗</span>
+                          </a>
+                        )}
+                      </div>
+                    </div>
                   </div>
+
+                  {/* Arquitetura e decisões técnicas (opcional por projeto) */}
+                  {project.highlights && project.highlights.length > 0 && (
+                    <div className="mt-12">
+                      <h4 className="mb-4 font-mono text-xs uppercase tracking-wider text-muted">
+                        Architecture &amp; technical decisions
+                      </h4>
+                      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                        {project.highlights.map((highlight) => (
+                          <li
+                            key={highlight.title}
+                            className="rounded-lg border border-border bg-surface p-5"
+                          >
+                            <h5 className="font-display font-semibold text-text">
+                              {highlight.title}
+                            </h5>
+                            <p className="mt-2 text-sm leading-relaxed text-subtext">
+                              {highlight.description}
+                            </p>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                 </article>
               );
             })}

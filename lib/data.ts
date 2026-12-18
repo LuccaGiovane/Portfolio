@@ -112,6 +112,12 @@ export const experiences: Experience[] = [
   },
 ];
 
+// Ponto de arquitetura/decisão técnica exibido na grade abaixo do projeto.
+export type ProjectHighlight = {
+  title: string;
+  description: string;
+};
+
 export type Project = {
   title: string;
   description: string;
@@ -120,27 +126,62 @@ export type Project = {
   href: string; // demo do app do usuário (/login)
   adminHref?: string; // demo do painel da empresa (/admin)
   tags: string[];
+  highlights?: ProjectHighlight[]; // opcional: "Architecture & technical decisions"
   demo?: { email: string; password: string }; // credenciais de demonstração
 };
 
 // Enquanto a lista estiver vazia, a seção Work exibe um empty state.
+// Os destaques do TaskFlow descrevem só o que está implementado no repositório.
 export const projects: Project[] = [
   {
     title: "TaskFlow",
     description:
-      "A collaborative, multi-tenant task manager for companies. Each company gets its own private space to manage its people, departments and roles, then plans work on a drag-and-drop Kanban board and keeps it moving with comments, file attachments, real-time notifications and progress metrics. It's really two products in one: an admin panel for whoever runs the company, and a focused day-to-day app for the team, with backlog, board, list and completed views for every project. Built as a NestJS + Next.js monorepo and developed spec-first, with every feature backed by automated tests.",
+      "A multi-tenant task manager that gives each company an isolated workspace to organize its teams' work. It ships as two apps: an admin panel, where the company manages its people and departments, and a day-to-day app, where teams plan tasks on a drag-and-drop Kanban board with comments, attachments, live notifications and progress metrics. Built as a Turborepo monorepo, spec-first, with automated tests on both the API and the web app.",
     image: "/images/work/task/demo-TASK-img.png",
     video: "/images/work/task/demo-TASK.mp4",
     href: "https://demo-task-flow.vercel.app/login",
     adminHref: "https://demo-task-flow.vercel.app/admin",
     tags: [
+      "TypeScript",
       "Next.js",
       "React",
       "NestJS",
-      "PostgreSQL",
       "Prisma",
+      "PostgreSQL",
       "RabbitMQ",
       "Turborepo",
+    ],
+    highlights: [
+      {
+        title: "Multi-tenant isolation",
+        description:
+          "Each company is its own tenant, with its data scoped by company. Users and company admins authenticate through separate JWT strategies that reject each other's tokens.",
+      },
+      {
+        title: "Real-time updates",
+        description:
+          "The Kanban board and notification bells update live over Server-Sent Events, streamed by NestJS and proxied by Next.js route handlers, so changes made by automations show up without a refresh.",
+      },
+      {
+        title: "Messaging with RabbitMQ",
+        description:
+          "Emails, notifications and automation runs are processed asynchronously. Failed notifications and runs are retried after a delay via dead-lettering, with an attempt cap so a poison message can't stall the queue.",
+      },
+      {
+        title: "Automation engine",
+        description:
+          "Rules bound to board columns react when a task enters, leaves or stays too long in a column, then move it, complete it or email its assignee. The board publishes domain events and doesn't depend on the engine.",
+      },
+      {
+        title: "Modular NestJS backend",
+        description:
+          "Domain modules built on a shared layer of guards, interceptors and decorators, with Prisma on PostgreSQL, scheduled jobs and a versioned REST API documented with Swagger.",
+      },
+      {
+        title: "Next.js BFF",
+        description:
+          "Sessions live in httpOnly cookies: Server Components fetch data on the server, and route handlers act as a BFF that proxies mutations and event streams to the API. The team app and the admin panel are separate realms, each with its own login.",
+      },
     ],
     demo: { email: "guest@taskflow.com.br", password: "guest" },
   },
