@@ -22,7 +22,7 @@ export const site = {
   name: "Lucca Giovane Gomes",
   shortName: "Lucca Gomes",
   initials: "LG",
-  role: "Full-Stack Developer",
+  role: "Full-Stack Developer & Tech Lead",
   location: "Londrina, Brazil",
   email: "contato.luccagomes@gmail.com",
   githubUrl: "https://github.com/LuccaGiovane",

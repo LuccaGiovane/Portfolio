@@ -53,10 +53,12 @@ export default function OpengraphImage() {
           </div>
         </div>
 
+        {/* 64px cabe "Full-Stack Developer & Tech Lead" em uma linha; com 76px
+            o "Lead" quebrava sozinho para a linha de baixo. */}
         <div
           style={{
             color: "#cdd6f4",
-            fontSize: 76,
+            fontSize: 64,
             fontWeight: 700,
             lineHeight: 1.1,
             letterSpacing: "-0.02em",
@@ -83,7 +85,7 @@ export default function OpengraphImage() {
             marginTop: 56,
           }}
         >
-          {`Next.js · NestJS · Prisma · ${site.location}`}
+          {`TypeScript · NestJS · Next.js · Prisma · ${site.location}`}
         </div>
       </div>
     ),

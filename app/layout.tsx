@@ -26,7 +26,7 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 // para os cards de compartilhamento (OG/Twitter).
 const pageTitle = site.shortName;
 const shareTitle = `${site.name} | ${site.role}`;
-const description = `${site.role} based in ${site.location}. Building full-stack web applications with the Node ecosystem (Next.js, NestJS, Prisma) and exploring infrastructure with Docker and Cloudflare.`;
+const description = `${site.role} based in ${site.location}, building full-stack web apps with TypeScript, NestJS, Next.js and Prisma, from database to deploy.`;
 
 export const metadata: Metadata = {
   // Inclui o basePath com barra final para que as URLs absolutas (OG/Twitter)
@@ -36,11 +36,13 @@ export const metadata: Metadata = {
   description,
   keywords: [
     "Lucca Gomes",
+    "Lucca Giovane Gomes",
     "Full-Stack Developer",
-    "Next.js",
-    "NestJS",
-    "Prisma",
+    "Tech Lead",
     "TypeScript",
+    "NestJS",
+    "Next.js",
+    "Prisma",
     "Londrina",
     "Portfolio",
   ],
