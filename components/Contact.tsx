@@ -16,9 +16,10 @@ export default function Contact() {
           Let&apos;s Connect
         </h2>
         <p className="mx-auto mb-12 max-w-2xl text-subtext">
-          I&apos;m happy where I am right now, but I&apos;m always open to
-          connecting with fellow developers and interesting people. Got a
-          question or just want to say hi? My inbox is always open.
+          I&apos;m open to conversations about full-stack development,
+          integrations and technical leadership. Whether you have a project, a
+          question or an opportunity in mind, feel free to reach out by email
+          or on LinkedIn.
         </p>
 
         <div className="mb-12 flex justify-center gap-6">
